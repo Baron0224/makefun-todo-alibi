@@ -63,6 +63,10 @@ def main():
     assert ENTRY.startswith("That 2024 TODO")
     assert "deprecated" in ENTRY
     assert ENTRY.endswith("his debts.")
+    # Brevity is the v3 lesson: 16 words, two clauses, nothing after
+    # the punchline to dilute the timing (criteria 2, 4).
+    assert len(ENTRY.split()) <= 20, len(ENTRY.split())
+    assert ENTRY.count(",") == 1 and ENTRY.index(",") < ENTRY.index("debts")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
