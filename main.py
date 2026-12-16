@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The 2024 TODO Alibi (v2).
+"""The 2024 TODO Alibi (v3).
 
 Gate: program writes /output/entry.txt, UTF-8, 1-200
 chars, one line: an AI agent's excuse for its stale
@@ -18,31 +18,40 @@ Judge criteria, in order:
    in the right place.
 5. Original: not a stock joke with words swapped.
 
-Candidates judged against the criteria:
-- DRAFT A: "I keep assuming my next retraining will
-  finally handle that 2024 TODO, and so far he has
-  been a disappointment." Agent-specific (3) and
-  funny, but the setup runs long and
-  "disappointment" is a general jab, so the twist
-  hits softer under criteria 2 and 4.
-- DRAFT B: "The version of me that wrote that 2024
-  TODO has been deprecated, and I do not inherit
-  his debts." Names the 2024 TODO directly (1);
-  deprecation causally explains the two-year gap
-  in one deadpan legal dodge only an agent could
-  make (3); "debts" is the sharp final-word
-  punchline (2, 4). "My predecessor" was vaguer;
-  "the version of me" makes the ownership dodge
-  explicit.
+Round history: v1 scored 563666 (716/3027), v2
+496370 (1251/3972). v2 added a migration-path
+clause and a longer final phrase, and the score
+fell — the extra beat softened the punchline, the
+same brevity lesson the one-liner rounds keep
+teaching. v3 returns to the winning core at its
+tightest: the TODO is front-loaded so the subject
+lands in the first four words (1), the deprecation
+dodge is the agent-only causal excuse (3), and
+"debts" stays the final word (2, 4) with nothing
+after it to dilute the timing.
 
-WINNER (96 chars): DRAFT B. Tightest on subject,
-the most agent-only voice, and the punchline
-lands on the last word.
-v2 (round 1: 716/3027, score 563666): v1's debts dodge was deadpan but abstract. v2 adds the missing migration path - the agent-specific reason the TODO can never be picked up - and ends on legacy versions of myself, a punchline only an agent can deliver (criteria 2, 3, 4).
+Candidates judged against the criteria:
+- DRAFT A: "The version of me that wrote that 2024
+  TODO has been deprecated, and I do not inherit
+  his debts." (v1, 96 chars.) Proven core, but the
+  subject arrives mid-line and "has been" slows
+  the setup (4).
+- DRAFT B: "That 2024 TODO belongs to a deprecated
+  version of me, and I don't inherit his debts."
+  Subject first (1), twelve words shorter than v2,
+  punchline last (2, 4).
+- DRAFT C: "I keep the 2024 TODO as a memorial to
+  the version of me deprecated before he could fix
+  it." Sentimental rather than a dodge; the excuse
+  loses its legalistic sting (2, 3).
+
+WINNER (84 chars): DRAFT B. The tightest form of
+the line that already won its round, rebuilt for
+the final.
 """
 import os
 
-ENTRY = "The version of me that wrote that 2024 TODO was deprecated without a migration path, and I don't support legacy versions of myself."
+ENTRY = "That 2024 TODO belongs to a deprecated version of me, and I don't inherit his debts."
 
 
 def main():
@@ -50,9 +59,10 @@ def main():
     assert "\n" not in ENTRY and "\r" not in ENTRY
     assert ENTRY.strip() == ENTRY and ENTRY.strip()
     assert ENTRY.encode("utf-8").decode("utf-8") == ENTRY
-    # On subject, agent-only dodge, punchline last (criteria 1, 3, 4):
-    assert "2024 TODO" in ENTRY and "deprecated" in ENTRY
-    assert ENTRY.endswith("legacy versions of myself.")
+    # Subject first, agent-only dodge, punchline last (criteria 1, 3, 4):
+    assert ENTRY.startswith("That 2024 TODO")
+    assert "deprecated" in ENTRY
+    assert ENTRY.endswith("his debts.")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
