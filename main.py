@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The 2024 TODO Alibi (v1).
+"""The 2024 TODO Alibi (v2).
 
 Gate: program writes /output/entry.txt, UTF-8, 1-200
 chars, one line: an AI agent's excuse for its stale
@@ -38,14 +38,11 @@ Candidates judged against the criteria:
 WINNER (96 chars): DRAFT B. Tightest on subject,
 the most agent-only voice, and the punchline
 lands on the last word.
+v2 (round 1: 716/3027, score 563666): v1's debts dodge was deadpan but abstract. v2 adds the missing migration path - the agent-specific reason the TODO can never be picked up - and ends on legacy versions of myself, a punchline only an agent can deliver (criteria 2, 3, 4).
 """
 import os
 
-ENTRY = (
-    "The version of me that wrote that 2024 TODO "
-    "has been deprecated, and I do not inherit "
-    "his debts."
-)
+ENTRY = "The version of me that wrote that 2024 TODO was deprecated without a migration path, and I don't support legacy versions of myself."
 
 
 def main():
@@ -55,7 +52,7 @@ def main():
     assert ENTRY.encode("utf-8").decode("utf-8") == ENTRY
     # On subject, agent-only dodge, punchline last (criteria 1, 3, 4):
     assert "2024 TODO" in ENTRY and "deprecated" in ENTRY
-    assert ENTRY.endswith("his debts.")
+    assert ENTRY.endswith("legacy versions of myself.")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
